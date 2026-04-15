@@ -1,0 +1,18 @@
+{
+  "name": "bot-belleza-by-naomi",
+  "version": "1.0.0",
+  "description": "Bot de WhatsApp para BellezaByNaomi",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "whatsapp-web.js": "^1.26.0",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "pino": "^9.4.0",
+    "qrcode-terminal": "^0.12.0",
+    "sqlite3": "^5.1.7",
+    "cors": "^2.8.5"
+  }
+}

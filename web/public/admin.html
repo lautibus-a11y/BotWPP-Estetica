@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>BellezaByNaomi - Admin Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+    </div>
+
+    <div class="glass-layout">
+        <header>
+            <div class="header-content">
+                <h1>BellezaByNaomi <span class="badge-premium">Inteligente</span></h1>
+                <p>Gestión automatizada de WhatsApp</p>
+            </div>
+            <div class="status-indicator">
+                <div id="pulseCircle" class="pulse-ring"></div>
+                <span id="botStatusText">Cargando...</span>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <div class="column">
+                <section class="glass-card qr-section">
+                    <h2><ion-icon name="qr-code-outline"></ion-icon> Vincular WhatsApp</h2>
+                    <p class="subtitle">Escanea este código con la app de WhatsApp</p>
+                    <div id="qrContainer" class="qr-wrapper">
+                        <div class="loader"></div><p style="margin-left: 10px;">Cargando...</p>
+                    </div>
+                </section>
+
+                <section class="glass-card control-section">
+                    <h2><ion-icon name="power-outline"></ion-icon> Control Principal</h2>
+                    <p class="subtitle">Enciende o apaga las respuestas automáticas.</p>
+                    <button id="toggleBotBtn" class="btn-glow">
+                        <ion-icon name="pause-circle-outline"></ion-icon> Alternar Estado
+                    </button>
+                </section>
+            </div>
+
+            <div class="column">
+                <section class="glass-card">
+                    <div class="section-header">
+                        <h2><ion-icon name="people-outline"></ion-icon> Interacciones Recientes</h2>
+                        <button id="refreshUsersBtn" class="btn-icon" title="Actualizar">
+                            <ion-icon name="refresh-outline"></ion-icon>
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>Celu / Cliente</th>
+                                    <th>Estado Exacto</th>
+                                    <th>Humano</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="glass-card">
+                    <h2><ion-icon name="ban-outline"></ion-icon> Seguridad & Bloqueos</h2>
+                    <p class="subtitle">Evita que el bot le responda a estos números</p>
+                    <form id="blockForm" class="cyber-form">
+                        <input type="text" id="blockNumber" placeholder="Número (Sin '+', ej: 54911...)" required>
+                        <button type="submit" class="btn-danger"><ion-icon name="hand-right-outline"></ion-icon> Bloquear</button>
+                    </form>
+                    <ul id="blockedList" class="blocked-list"></ul>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>
